@@ -1,0 +1,62 @@
+/* 表单元素样式 */
+@import url('../common/variables.css');
+
+.node-form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-group {
+    margin-bottom: 2px;
+}
+
+.form-group label {
+    font-size: 0.75rem;
+    margin-bottom: 1px;
+    display: block;
+}
+
+.input-with-picker {
+    display: flex;
+    gap: 4px;
+}
+
+.input-with-picker input, .input-with-picker textarea {
+    flex: 1;
+}
+
+/* 自动扩展输入框样式 */
+.auto-expand-textarea {
+    resize: none;
+    overflow: hidden;
+    min-height: 1.5em;
+    max-height: 15em;
+    line-height: 1.5;
+    transition: height 0.1s ease;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.auto-expand-textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(74, 108, 247, 0.2);
+}
+
+/* 单行模式的自动扩展输入框 */
+.auto-expand-single {
+    min-height: 2.2em;
+    max-height: 2.2em;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* 多行模式的自动扩展输入框 */
+.auto-expand-multi {
+    min-height: 2.2em;
+    max-height: 12em;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}

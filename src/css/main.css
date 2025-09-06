@@ -1,0 +1,601 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+}
+
+#app {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 顶部标题栏 */
+.header {
+    background: #fff;
+    padding: 14px 24px;
+    border-bottom: 1px solid #e1e8ed;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    position: relative;
+}
+
+.header-left .title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 2px;
+}
+
+.header-left .subtitle {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+}
+
+.btn-new {
+    background: #1a1a1a;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+    position: absolute;
+    top: 14px;
+    right: 24px;
+    z-index: 10;
+}
+
+.btn-new:hover {
+    background: #333;
+    transform: translateY(-1px);
+}
+
+.btn-new .icon {
+    font-size: 16px;
+    font-weight: 300;
+}
+
+/* 主内容区域 - 减少内边距 */
+.main-content {
+    flex: 1;
+    padding: 12px 20px; /* 原来是 16px 24px */
+    overflow-y: auto;
+}
+
+.workflow-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); /* 原来是 360px */
+    gap: 6px; /* 原来是 8px */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 工作流卡片 - 减少底部间距 */
+.workflow-card {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 4px; /* 原来是 6px */
+    transition: all 0.3s ease;
+    cursor: grab;
+    border: 1px solid transparent;
+    min-height: auto;
+}
+
+.workflow-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+.workflow-card.dragging {
+    opacity: 0.9;
+    transform: rotate(3deg) scale(1.05);
+    cursor: grabbing;
+    z-index: 1000;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+    border: 2px solid #667eea;
+    background: linear-gradient(135deg, #ffffff 0%, #f8faff 100%);
+    transition: all 0.2s ease;
+}
+
+/* 拖拽提示样式 */
+.drag-to-page-hint {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(102, 126, 234, 0.95);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 10001;
+    box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+    backdrop-filter: blur(10px);
+    animation: slideInDown 0.3s ease-out;
+    pointer-events: none;
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+.workflow-card.running {
+    border-color: #3b82f6;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+}
+
+.workflow-card.completed {
+    border-color: #10b981;
+    background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+}
+
+.workflow-card.paused {
+    border-color: #f59e0b;
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+}
+
+/* 卡片头部 - 调整布局 */
+.card-header {
+    padding: 10px 14px;
+    display: block; /* 改为block布局 */
+    position: relative;
+}
+
+.card-info {
+    width: 100%;
+    padding-right: 80px; /* 为右侧按钮组预留空间 */
+}
+
+.title-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 2px;
+    gap: 8px;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+    word-break: break-word;
+    flex: 1;
+}
+
+.card-description {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+    line-height: 1.3;
+    margin-top: 4px;
+}
+
+/* 卡片操作按钮 - 绝对定位到右侧 */
+.card-actions {
+    position: absolute;
+    right: 14px;
+    bottom: 10px; /* 与卡片底部对齐 */
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.title-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 2px;
+    gap: 0; /* 完全移除间距 */
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+    margin-right: 6px; /* 只在标题右侧添加很小的间距 */
+    word-break: break-word;
+    flex: none; /* 改为不自动扩展 */
+}
+
+.status-indicator {
+    flex-shrink: 0;
+    margin-left: 0; /* 确保没有额外的左边距 */
+}
+
+.card-description {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* 状态指示器 */
+.status-indicator {
+    flex-shrink: 0;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.status.running {
+    background: #e8f0fe;
+    color: #1967d2;
+}
+
+.status.completed {
+    background: #e6f4ea;
+    color: #137333;
+}
+
+.status.paused {
+    background: #fef7e0;
+    color: #b06000;
+}
+
+.status.idle {
+    background: #f1f3f4;
+    color: #5f6368;
+}
+
+.status .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.status .checkmark {
+    font-weight: bold;
+}
+
+/* 卡片操作按钮 */
+.card-actions {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex-shrink: 0;
+    margin-left: auto;
+    margin-top: 0;
+}
+
+.action-btn {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #e1e8ed;
+    background: white;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    transition: all 0.2s ease;
+    color: #666;
+}
+
+.action-btn:hover {
+    border-color: #1a1a1a;
+    transform: translateY(-1px);
+}
+
+.run-btn:hover {
+    background: #e8f0fe;
+    border-color: #4285f4;
+    color: #1967d2;
+}
+
+.pause-btn {
+    background: #fef7e0;
+    border-color: #fbbc04;
+    color: #b06000;
+}
+
+.copy-btn:hover {
+    background: #f3e8ff;
+    border-color: #9333ea;
+    color: #7c3aed;
+}
+
+.delete-btn:hover {
+    background: #fef2f2;
+    border-color: #ef4444;
+    color: #dc2626;
+}
+
+/* 卡片详情已移至单独页面 */
+
+/* 节点相关样式已移至workflow-detail.css */
+
+/* 节点详细样式已移至workflow-detail.css */
+
+/* 模态框 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 12px;
+}
+
+.modal p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.btn-cancel {
+    padding: 10px 20px;
+    border: 1px solid #e1e8ed;
+    background: white;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-cancel:hover {
+    border-color: #1a1a1a;
+    background: #f8f9fa;
+}
+
+.btn-delete {
+    padding: 10px 20px;
+    border: none;
+    background: #dc2626;
+    color: white;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+}
+
+/* 拖拽样式 */
+.sortable-ghost {
+    opacity: 0.5;
+    transform: rotate(2deg);
+}
+
+.sortable-chosen {
+    cursor: grabbing;
+}
+
+.sortable-drag {
+    opacity: 0.8;
+    transform: rotate(5deg);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .header {
+        padding: 16px 20px;
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+    
+    .main-content {
+        padding: 16px 20px;
+    }
+    
+    .workflow-container {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .card-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+    
+    .card-actions {
+        margin-left: 0;
+        align-self: flex-end;
+    }
+    
+    .node-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .node-config {
+        flex-direction: column;
+    }
+}
+
+/* 拖拽排序样式 */
+.sortable-ghost {
+    opacity: 0.4;
+    background: #f0f9ff;
+    border: 2px dashed #3b82f6;
+    transform: rotate(2deg);
+}
+
+.sortable-chosen {
+    cursor: grabbing;
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.sortable-drag {
+    opacity: 0.8;
+    transform: rotate(3deg);
+}
+
+.workflow-card {
+    cursor: grab;
+    transition: all 0.2s ease;
+}
+
+.workflow-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.workflow-card:active {
+    cursor: grabbing;
+}
+
+/* 拖拽到页面提示样式 */
+.drag-hint {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.drag-hint.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.hint-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.hint-icon {
+    font-size: 32px;
+    margin-bottom: 5px;
+    animation: bounce 2s infinite;
+}
+
+.hint-text {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.hint-subtext {
+    font-size: 12px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}

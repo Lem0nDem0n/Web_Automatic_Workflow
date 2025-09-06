@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作流节点管理</title>
+    <link rel="stylesheet" href="../css/workflow-nodes.css">
+    <script src="../lib/Sortable.min.js"></script>
+</head>
+<body>
+    <div class="nodes-container">
+        <div class="nodes-header">
+            <h2>工作流节点</h2>
+            <div class="nodes-actions">
+                <button id="add-node-btn" class="add-node-btn">添加节点</button>
+                <button id="undo-btn" class="undo-btn">撤销替换</button>
+            </div>
+        </div>
+        
+        <!-- 节点列表 -->
+        <div class="nodes-content">
+            <ul id="nodes-list" class="node-list">
+                <!-- 节点将通过JavaScript动态添加 -->
+            </ul>
+        </div>
+        
+        <!-- 添加节点模态框 -->
+        <div id="node-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>添加节点</h3>
+                    <button id="cancel-add-node-btn" class="close-modal-btn">×</button>
+                </div>
+                <div class="modal-body">
+                    <div class="node-type-section">
+                        <h4>基础操作</h4>
+                        <div class="node-type-grid" id="basic-node-types">
+                            <!-- 基础节点类型将通过JavaScript动态添加 -->
+                        </div>
+                    </div>
+                    <div class="node-type-section">
+                        <h4>逻辑控制</h4>
+                        <div class="node-type-grid" id="logic-node-types">
+                            <!-- 逻辑节点类型将通过JavaScript动态添加 -->
+                        </div>
+                    </div>
+                    <div class="node-type-section">
+                        <h4>高级功能</h4>
+                        <div class="node-type-grid" id="advanced-node-types">
+                            <!-- 高级节点类型将通过JavaScript动态添加 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 重命名预览模态框 -->
+        <div id="rename-modal" class="modal-overlay" style="display: none;">
+            <div class="modal-content rename-modal">
+                <div class="modal-header">
+                    <h3>重命名变量预览</h3>
+                    <button id="cancel-rename-btn" class="close-modal-btn">×</button>
+                </div>
+                <div class="modal-body">
+                    <p>将变量 <strong id="old-name"></strong> 重命名为 <strong id="new-name"></strong> 将影响以下位置：</p>
+                    
+                    <div class="rename-options">
+                        <label>
+                            <input type="checkbox" id="select-all-renames" />
+                            全选
+                        </label>
+                    </div>
+                    
+                    <div class="rename-occurrences" id="rename-occurrences">
+                        <!-- 重命名预览将通过JavaScript动态添加 -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="cancel-rename-btn" class="cancel-btn">取消</button>
+                    <button id="confirm-rename-btn" class="confirm-btn">确认替换</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 使用type="module"属性来支持ES模块语法 -->
+    <script type="module" src="../js/workflow-nodes.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "网页自动化工作流 (Web Automatic Workflow)",
+  "version": "1.4",
+  "description": "通过可视化的节点工作流，构建强大的网页净化和自动化方案。",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "sidePanel",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "src/js/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_icon": "src/assets/icon.png",
+    "default_title": "打开网页净化工作流"
+  },
+  "side_panel": {
+    "default_path": "src/html/main.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "icons": {
+    "48": "src/assets/icon.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/html/workflow-nodes.html",
+        "src/js/workflow-nodes.js",
+        "src/css/workflow-nodes.css",
+        "src/lib/*.js",
+        "src/js/element-picker.js",
+        "src/html/workflow-detail.html",
+        "src/js/workflow-detail.js",
+        "src/css/workflow-detail.css",
+        "src/css/floating-button.css",
+        "src/html/workflow-logs.html",
+        "src/js/workflow-logs.js",
+        "src/html/workflow-variables.html",
+        "src/js/workflow-variables.js",
+        "src/js/workflow/*.js",
+        "src/js/workflow/form-inputs/*.js",
+        "src/css/common/*.css",
+        "src/css/components/*.css"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/js/content.js",
+        "src/js/floating-button-injector.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}

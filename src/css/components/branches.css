@@ -1,0 +1,180 @@
+/* 分支容器样式 */
+@import url('../common/variables.css');
+
+.branch-container {
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+.branch {
+    border-left: 2px solid var(--border-color);
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    padding: 4px 4px 4px 6px;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    min-height: 40px;
+    min-width: 250px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.branch::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0;
+    height: 100%;
+    border-left: 1px dotted var(--border-color);
+}
+
+.branch h4 {
+    font-size: 0.8rem;
+    margin-bottom: 4px;
+    color: var(--text-color);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.branch h4::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 4px;
+    border-radius: 50%;
+}
+
+/* 分支类型样式 */
+.if-branch {
+    background-color: rgba(74, 108, 247, 0.05);
+    border-left-color: var(--primary-color);
+}
+
+.if-branch h4::before {
+    background-color: var(--primary-color);
+}
+
+.else-branch {
+    background-color: rgba(108, 117, 125, 0.05);
+    border-left-color: var(--secondary-color);
+}
+
+.else-branch h4::before {
+    background-color: var(--secondary-color);
+}
+
+.loop-branch {
+    background-color: rgba(40, 167, 69, 0.05);
+    border-left-color: var(--success-color);
+    padding: 3px 3px 3px 4px;
+}
+
+.loop-branch h4::before {
+    background-color: var(--success-color);
+}
+
+/* 嵌套层级样式 */
+.branch .node-list {
+    margin-left: 2px;
+    padding-left: 2px;
+    min-height: 10px; /* 确保空列表也有高度，便于拖拽 */
+}
+
+.branch .node-list.sortable-list {
+    min-height: 40px; /* 进一步增加最小高度，便于拖拽 */
+    padding: 5px;
+    border: 1px dashed var(--border-color);
+    transition: all 0.2s ease;
+    margin: 5px 0;
+}
+
+.branch .node-list.sortable-list:empty {
+    border-color: var(--border-color);
+    min-height: 40px; /* 空列表时增加高度，便于拖拽 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.branch .node-list.sortable-list:empty::after {
+    content: '拖拽节点到这里';
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+/* 嵌套深度指示器 */
+.branch-container[data-depth="1"] .branch {
+    border-left-width: 2px;
+}
+
+.branch-container[data-depth="2"] .branch {
+    border-left-width: 2px;
+    padding: 3px 3px 3px 4px;
+}
+
+.branch-container[data-depth="3"] .branch {
+    border-left-width: 2px;
+    padding: 2px 2px 2px 3px;
+}
+
+.branch-container[data-depth="4"] .branch,
+.branch-container[data-depth="5"] .branch {
+    padding: 2px 2px 2px 2px;
+}
+
+/* 减小嵌套分支的标题大小 */
+.branch-container[data-depth="2"] h4,
+.branch-container[data-depth="3"] h4,
+.branch-container[data-depth="4"] h4,
+.branch-container[data-depth="5"] h4 {
+    font-size: 0.7rem;
+    margin-bottom: 2px;
+}
+
+/* 循环体特定样式 */
+.loop-branch .node-list {
+    gap: 3px;
+}
+
+.loop-branch .add-nested-node-btn {
+    margin-top: 2px;
+    padding: 1px 2px;
+    font-size: 0.65rem;
+}
+
+/* 多级嵌套循环体 */
+.loop-branch .loop-branch {
+    padding: 2px 2px 2px 3px;
+    margin-top: 2px;
+}
+
+.loop-branch .loop-branch .node-list {
+    gap: 2px;
+}
+
+.loop-branch .loop-branch h4 {
+    font-size: 0.65rem;
+    margin-bottom: 1px;
+}
+
+.loop-branch .loop-branch h4::before {
+    width: 6px;
+    height: 6px;
+    margin-right: 3px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .branch {
+        padding: 2px 2px 2px 4px;
+    }
+    
+    .branch h4 {
+        font-size: 0.7rem;
+    }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作流详情</title>
+    <link rel="stylesheet" href="../css/workflow-detail.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <button id="btn-back" class="btn btn-back">
+                <span class="icon">←</span> 返回
+            </button>
+            <div class="title-container">
+                <div class="workflow-title-container">
+                    <input type="text" id="workflow-title" class="workflow-title-input" placeholder="输入工作流名称">
+                </div>
+                <div class="match-url-container">
+                    <input type="text" id="workflow-description" class="match-url-input" placeholder="匹配网址 (通配符，例如: *.zhihu.com/*)">
+                </div>
+            </div>
+            <div class="actions">
+                <div class="status-controls">
+                    <span id="workflow-status" class="status-badge idle">未运行</span>
+                    <div class="auto-inject-container">
+                        <label class="switch-label" title="自动注入悬浮按钮">
+                            <div class="switch">
+                                <input type="checkbox" id="auto-inject-switch" class="switch-input">
+                                <span class="switch-slider"></span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button id="btn-stop" class="btn btn-danger">停止</button>
+                    <button id="btn-run" class="btn btn-primary">运行</button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- 调试面板 -->
+        <div id="debug-panel" class="debug-panel" style="display: none;">
+            <div class="debug-header">
+                <h3 class="debug-title">调试控制台</h3>
+                <div class="debug-controls">
+                    <button id="debug-step" class="debug-btn debug-btn-step" title="单步执行">
+                        <span class="debug-icon">⏭</span>
+                        单步
+                    </button>
+                    <button id="debug-continue" class="debug-btn debug-btn-continue" title="继续执行">
+                        <span class="debug-icon">▶</span>
+                        继续
+                    </button>
+                    <button id="debug-pause" class="debug-btn debug-btn-pause" title="暂停执行">
+                        <span class="debug-icon">⏸</span>
+                        暂停
+                    </button>
+                    <button id="debug-stop" class="debug-btn debug-btn-stop" title="停止调试">
+                        <span class="debug-icon">⏹</span>
+                        停止
+                    </button>
+                </div>
+                <button id="debug-close" class="debug-close" title="关闭调试面板">
+                    <span class="debug-icon">✕</span>
+                </button>
+            </div>
+            <div class="debug-content">
+                <div class="debug-section">
+                    <div class="debug-section-header">
+                        <h4>断点管理</h4>
+                        <button id="clear-breakpoints" class="debug-btn-small">清除所有</button>
+                    </div>
+                    <div id="breakpoints-list" class="breakpoints-list">
+                        <!-- 断点列表将动态生成 -->
+                    </div>
+                </div>
+                <div class="debug-section">
+                    <div class="debug-section-header">
+                        <h4>当前状态</h4>
+                    </div>
+                    <div class="debug-status">
+                        <div class="status-item">
+                            <span class="status-label">当前节点:</span>
+                            <span id="current-node-name" class="status-value">-</span>
+                        </div>
+                        <div class="status-item">
+                            <span class="status-label">执行状态:</span>
+                            <span id="debug-status" class="status-value">未开始</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="debug-section">
+                    <div class="debug-section-header">
+                        <h4>变量监视</h4>
+                    </div>
+                    <div id="variables-watch" class="variables-watch">
+                        <!-- 变量监视将动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button id="tab-nodes" class="tab-btn active">节点</button>
+            <button id="tab-variables" class="tab-btn">变量</button>
+            <button id="tab-logs" class="tab-btn">日志</button>
+        </div>
+        
+        <div id="nodes-container" class="content-container">
+            <iframe id="nodes-iframe" class="content-iframe" src="about:blank"></iframe>
+        </div>
+        
+        <div id="variables-container" class="content-container" style="display: none;">
+            <iframe id="variables-iframe" class="content-iframe" src="about:blank"></iframe>
+        </div>
+        
+        <div id="logs-container" class="content-container" style="display: none;">
+            <iframe id="logs-iframe" class="content-iframe" src="about:blank"></iframe>
+        </div>
+    </div>
+    
+    <script type="module" src="../js/workflow-detail.js"></script>
+</body>
+</html>

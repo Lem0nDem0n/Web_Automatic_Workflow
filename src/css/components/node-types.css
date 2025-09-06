@@ -1,0 +1,66 @@
+/* 节点类型选择器样式 */
+@import url('../common/variables.css');
+
+.node-type-section {
+    margin-bottom: 10px;
+}
+
+.node-type-section h4 {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.node-type-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 5px;
+}
+
+.node-type-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 4px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.node-type-item:hover {
+    background-color: rgba(74, 108, 247, 0.1);
+    border-color: var(--primary-color);
+}
+
+.node-type-icon {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.node-type-label {
+    font-size: 0.75rem;
+    color: var(--text-color);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .node-type-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    }
+    
+    .node-type-item {
+        padding: 4px 2px;
+    }
+    
+    .node-type-icon {
+        font-size: 1rem;
+    }
+    
+    .node-type-label {
+        font-size: 0.7rem;
+    }
+}

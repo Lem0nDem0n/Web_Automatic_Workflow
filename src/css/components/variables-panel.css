@@ -1,0 +1,46 @@
+/* 变量面板样式 */
+@import url('../common/variables.css');
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 4px;
+}
+
+.section-header h3 {
+    margin: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+    font-size: 0.95rem;
+}
+
+.variables-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.variable-row {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.var-name {
+    width: 30%;
+    font-weight: 500;
+}
+
+.var-value {
+    flex: 1;
+}
+
+.remove-variable-btn {
+    background-color: transparent;
+    color: var(--danger-color);
+    padding: 1px 3px;
+    font-size: 0.85rem;
+}

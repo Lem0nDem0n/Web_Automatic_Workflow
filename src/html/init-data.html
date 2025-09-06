@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>初始化测试数据</title>
+</head>
+<body>
+    <h1>初始化测试数据</h1>
+    <button onclick="initData()">创建测试数据</button>
+    <button onclick="clearData()">清除数据</button>
+    <button onclick="showData()">显示数据</button>
+    <div id="output"></div>
+
+    <script>
+        function initData() {
+            // 创建测试工作流数据
+            const workflows = [
+                {
+                    id: 1,
+                    name: '测试工作流1',
+                    description: '这是一个测试工作流',
+                    status: 'idle',
+                    nodes: [
+                        {
+                            id: 1,
+                            name: '点击登录按钮',
+                            type: 'click',
+                            selector: '#login-btn',
+                            value: ''
+                        },
+                        {
+                            id: 2,
+                            name: '输入用户名',
+                            type: 'input',
+                            selector: '#username',
+                            value: 'testuser'
+                        },
+                        {
+                            id: 3,
+                            name: '等待页面加载',
+                            type: 'wait',
+                            selector: '',
+                            value: '2000'
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: '测试工作流2',
+                    description: '另一个测试工作流',
+                    status: 'running',
+                    nodes: [
+                        {
+                            id: 1,
+                            name: '提取标题',
+                            type: 'extract',
+                            selector: 'h1',
+                            value: ''
+                        }
+                    ]
+                }
+            ];
+            
+            // 保存到localStorage
+            localStorage.setItem('workflows', JSON.stringify(workflows));
+            
+            // 创建测试日志数据
+            const logs1 = [
+                {
+                    id: 1,
+                    type: 'info',
+                    message: '工作流开始执行',
+                    timestamp: new Date().toISOString()
+                },
+                {
+                    id: 2,
+                    type: 'success',
+                    message: '成功点击登录按钮',
+                    timestamp: new Date().toISOString()
+                },
+                {
+                    id: 3,
+                    type: 'error',
+                    message: '输入框未找到',
+                    timestamp: new Date().toISOString()
+                }
+            ];
+            
+            const logs2 = [
+                {
+                    id: 1,
+                    type: 'info',
+                    message: '开始提取数据',
+                    timestamp: new Date().toISOString()
+                }
+            ];
+            
+            localStorage.setItem('workflow_logs_1', JSON.stringify(logs1));
+            localStorage.setItem('workflow_logs_2', JSON.stringify(logs2));
+            
+            document.getElementById('output').innerHTML = '<p style="color: green;">测试数据已创建！</p>';
+        }
+        
+        function clearData() {
+            localStorage.removeItem('workflows');
+            localStorage.removeItem('workflow_logs_1');
+            localStorage.removeItem('workflow_logs_2');
+            document.getElementById('output').innerHTML = '<p style="color: red;">数据已清除！</p>';
+        }
+        
+        function showData() {
+            const workflows = localStorage.getItem('workflows');
+            const logs1 = localStorage.getItem('workflow_logs_1');
+            const logs2 = localStorage.getItem('workflow_logs_2');
+            
+            let output = '<h3>当前数据：</h3>';
+            output += '<h4>工作流：</h4><pre>' + (workflows || '无数据') + '</pre>';
+            output += '<h4>工作流1日志：</h4><pre>' + (logs1 || '无数据') + '</pre>';
+            output += '<h4>工作流2日志：</h4><pre>' + (logs2 || '无数据') + '</pre>';
+            
+            document.getElementById('output').innerHTML = output;
+        }
+    </script>
+</body>
+</html>

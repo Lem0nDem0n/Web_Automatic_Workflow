@@ -1,0 +1,63 @@
+/* 基础样式 */
+@import url('./variables.css');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    padding: 0;
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 按钮通用样式 */
+button {
+    padding: 3px 8px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: var(--transition);
+    background-color: var(--light-color);
+    color: var(--text-color);
+}
+
+button:hover {
+    background-color: #e2e6ea;
+}
+
+/* 表单元素通用样式 */
+input, textarea, select {
+    padding: 4px 6px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 0.8rem;
+    width: 100%;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(74, 108, 247, 0.2);
+}
+
+textarea {
+    min-height: 50px;
+    resize: vertical;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    input, textarea, select {
+        padding: 3px 5px;
+        font-size: 0.75rem;
+    }
+}

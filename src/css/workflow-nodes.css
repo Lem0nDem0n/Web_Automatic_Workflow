@@ -1,0 +1,46 @@
+/* 工作流节点管理页面样式 */
+@import url('./common/variables.css');
+@import url('./common/base.css');
+@import url('./components/modal.css');
+@import url('./components/node-types.css');
+@import url('./components/nodes.css');
+@import url('./components/branches.css');
+@import url('./components/variables-panel.css');
+@import url('./components/form-elements.css');
+@import url('./components/sortable.css');
+
+/* 页面布局 */
+.nodes-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.nodes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow);
+}
+
+.nodes-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.nodes-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.nodes-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+}

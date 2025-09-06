@@ -1,0 +1,225 @@
+/* 节点列表和节点项样式 */
+@import url('../common/variables.css');
+
+/* 节点列表样式 */
+.node-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.node-item {
+    background-color: #f8f9fa;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.node-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.node-header {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    background-color: #f0f2f5;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.node-header::after {
+    content: '▼';
+    position: absolute;
+    right: 100px;
+    color: var(--text-muted);
+    font-size: 0.6rem;
+    transition: transform 0.2s;
+}
+
+.node-header.collapsed::after {
+    transform: rotate(-90deg);
+}
+
+.node-header.collapsed + .node-content {
+    display: none;
+}
+
+.node-drag-handle {
+    cursor: move;
+    margin-right: 4px;
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+
+.node-title {
+    flex: 1;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.node-actions {
+    display: flex;
+    gap: 1px;
+}
+
+.node-content {
+    padding: 6px;
+    border-top: 1px solid var(--border-color);
+    width: 100%;
+}
+
+/* 节点按钮样式 */
+.add-node-btn {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.add-node-btn:hover {
+    background-color: #3a5bd9;
+}
+
+.delete-node-btn {
+    background-color: transparent;
+    color: var(--danger-color);
+    padding: 1px 3px;
+    font-size: 0.85rem;
+}
+
+.delete-node-btn:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.run-node-btn {
+    background-color: transparent;
+    color: var(--success-color);
+    padding: 1px 3px;
+    font-size: 0.7rem;
+}
+
+.run-node-btn:hover {
+    background-color: rgba(40, 167, 69, 0.1);
+}
+
+.breakpoint-btn {
+    background-color: transparent;
+    color: #ccc;
+    padding: 1px 3px;
+    font-size: 0.7rem;
+    transition: all 0.2s ease;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.breakpoint-btn.breakpoint-active {
+    color: white;
+    background-color: var(--danger-color);
+    box-shadow: 0 0 5px rgba(220, 53, 69, 0.7);
+}
+
+.breakpoint-btn:hover {
+    background-color: rgba(220, 53, 69, 0.2);
+}
+
+.pick-element-btn {
+    background-color: var(--info-color);
+    color: white;
+    white-space: nowrap;
+    font-size: 0.75rem;
+}
+
+.pick-element-btn:hover {
+    background-color: #138496;
+}
+
+.undo-btn {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.undo-btn:hover:not(:disabled) {
+    background-color: #5a6268;
+}
+
+.undo-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* 嵌套节点添加按钮 */
+.add-nested-node-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 1px dashed var(--primary-color);
+    padding: 2px 4px;
+    margin-top: 4px;
+    font-size: 0.7rem;
+    width: 100%;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.add-nested-node-btn:hover {
+    background-color: rgba(74, 108, 247, 0.1);
+}
+
+/* 嵌套深度样式 */
+.node-item[data-depth="2"] {
+    border-left: 2px solid hsl(240, 70%, 60%);
+}
+
+.node-item[data-depth="3"] {
+    border-left: 2px solid hsl(270, 70%, 60%);
+}
+
+.node-item[data-depth="4"] {
+    border-left: 2px solid hsl(300, 70%, 60%);
+}
+
+.node-item[data-depth="5"] {
+    border-left: 2px solid hsl(330, 70%, 60%);
+}
+
+/* 嵌套节点样式优化 */
+.node-item[data-depth="2"] .node-title,
+.node-item[data-depth="3"] .node-title,
+.node-item[data-depth="4"] .node-title,
+.node-item[data-depth="5"] .node-title {
+    font-size: 0.75rem;
+}
+
+.node-item[data-depth="2"] .form-group label,
+.node-item[data-depth="3"] .form-group label,
+.node-item[data-depth="4"] .form-group label,
+.node-item[data-depth="5"] .form-group label {
+    font-size: 0.65rem;
+}
+
+.node-item[data-depth="2"] .form-control,
+.node-item[data-depth="3"] .form-control,
+.node-item[data-depth="4"] .form-control,
+.node-item[data-depth="5"] .form-control {
+    padding: 2px 3px;
+    font-size: 0.7rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .node-header {
+        padding: 3px 6px;
+    }
+    
+    .node-content {
+        padding: 4px;
+    }
+}

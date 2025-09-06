@@ -1,0 +1,246 @@
+/* 悬浮按钮基础样式 - 短横幅布局 */
+.workflow-floating-button {
+    position: fixed;
+    width: 180px;
+    height: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    cursor: move;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    color: white;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: transform, box-shadow;
+    user-select: none;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 1;
+    transform: scale(1);
+    padding: 0;
+    overflow: hidden;
+}
+
+/* 工作流名称区域 */
+.workflow-floating-button .workflow-name {
+    flex: 1;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+    max-width: 90px;
+}
+
+/* 按钮区域容器 */
+.workflow-floating-button .button-controls,
+.floating-button .button-controls {
+    display: flex;
+    align-items: center;
+    padding: 0 6px;
+    gap: 6px;
+}
+
+/* 控制按钮基础样式 */
+.workflow-floating-button .control-btn,
+.floating-button .control-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(4px);
+}
+
+.workflow-floating-button .control-btn:hover,
+.floating-button .control-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.workflow-floating-button .control-btn:active,
+.floating-button .control-btn:active {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(0.95);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 运行按钮 */
+.workflow-floating-button .run-btn {
+    font-size: 12px;
+}
+
+.workflow-floating-button .run-btn.running {
+    /* 移除旋转动画，只显示沙漏图标 */
+}
+
+/* 锁定按钮 */
+.workflow-floating-button .lock-btn.locked {
+    background: rgba(255, 193, 7, 0.8);
+    color: #333;
+}
+
+/* 菜单按钮 */
+.workflow-floating-button .menu-btn {
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+/* 旋转动画 */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 悬浮按钮交互状态 */
+.workflow-floating-button:hover:not(.dragging) {
+    transform: scale(1.1) !important;
+    box-shadow: 0 8px 30px rgba(102, 126, 234, 0.4) !important;
+    filter: brightness(1.05);
+}
+
+.workflow-floating-button:active:not(.dragging) {
+    transform: scale(0.95) !important;
+    transition: all 0.1s ease;
+}
+
+/* 悬浮按钮拖拽状态 */
+.workflow-floating-button.dragging {
+    transform: scale(1.1) rotate(5deg) !important;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5) !important;
+    z-index: 10001;
+    cursor: grabbing !important;
+    transition: none !important;
+}
+
+/* 悬浮按钮闪烁动画 */
+.workflow-floating-button.flash {
+    animation: flash 1s ease-in-out;
+}
+
+@keyframes flash {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    50% { 
+        opacity: 0.8; 
+        transform: scale(1.2);
+        box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+    }
+}
+
+/* 悬浮按钮入场动画 */
+.workflow-floating-button.entering { 
+    animation: buttonEntrance 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); 
+}
+
+@keyframes buttonEntrance {
+    0% { opacity: 0; transform: scale(0.3) rotate(-180deg); }
+    70% { transform: scale(1.1) rotate(10deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+/* 拖拽悬停样式 */
+.drag-hover { }
+
+/* 显示拖拽悬停提示 - 增强可见性 */
+body.drag-hover::after, html.drag-hover::after {
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(0) !important;
+    animation: pulse-hint 2s infinite !important;
+}
+
+/* 增强的脉冲动画 */
+@keyframes pulse-hint {
+    0% { 
+        box-shadow: 0 8px 30px rgba(58, 110, 255, 0.3) !important;
+        transform: translateX(-50%) translateY(0) scale(1) !important;
+    }
+    50% { 
+        box-shadow: 0 8px 30px rgba(58, 110, 255, 0.6) !important;
+        transform: translateX(-50%) translateY(0) scale(1.02) !important;
+    }
+    100% { 
+        box-shadow: 0 8px 30px rgba(58, 110, 255, 0.3) !important;
+        transform: translateX(-50%) translateY(0) scale(1) !important;
+    }
+}
+
+/* 拖拽准备就绪状态 - 增强视觉反馈 */
+body.drag-hover.ready::after, html.drag-hover.ready::after {
+    background: linear-gradient(135deg, #2e7d32, #4caf50) !important;
+    content: '✓ 释放鼠标创建悬浮按钮' !important;
+    box-shadow: 0 8px 30px rgba(46, 125, 50, 0.4) !important;
+}
+
+/* 添加全屏拖拽区域指示 */
+body.drag-hover::before {
+    content: '' !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(58, 110, 255, 0.05) !important;
+    border: 3px dashed rgba(58, 110, 255, 0.3) !important;
+    pointer-events: none !important;
+    z-index: 2147483646 !important;
+    animation: border-pulse 2s infinite !important;
+}
+
+@keyframes border-pulse {
+    0% { border-color: rgba(58, 110, 255, 0.2) !important; }
+    50% { border-color: rgba(58, 110, 255, 0.5) !important; }
+    100% { border-color: rgba(58, 110, 255, 0.2) !important; }
+}
+
+/* 右键菜单SVG图标样式 */
+.floating-button-context-menu svg,
+.floating-button-submenu svg {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+/* 确保菜单项文本与图标对齐 */
+.floating-button-context-menu > div,
+.floating-button-submenu > div {
+    display: flex;
+    align-items: center;
+    line-height: 1.4;
+}
+
+/* SVG图标在按钮中的样式 */
+.workflow-floating-button .control-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2;
+    flex-shrink: 0;
+}
+
+/* 打印媒体查询 - 确保悬浮按钮在打印时不被隐藏 */
+@media print {
+    .workflow-floating-button {
+        display: none !important;
+    }
+    
+    /* 但是如果按钮被标记为打印可见，则显示 */
+    .workflow-floating-button.print-visible {
+        display: flex !important;
+        position: absolute !important;
+        z-index: 1 !important;
+    }
+}
